@@ -120,9 +120,9 @@ export const loadBackWallDecor = (scene) => {
 
       if (itemType === 'curtain') {
         const curtain = curtainModel.clone();
-        curtain.position.set(centerX, 4.5, wallZ);
+        curtain.position.set(centerX, 5, wallZ);
         curtain.rotation.set(0, Math.PI / 2, 0); // Rotate to face into the room from back wall
-        curtain.scale.set(13.75, 19, 13.75);
+        curtain.scale.set(13.75, 20.5, 13.75);
         scene.add(curtain);
 
         // Calculate UV offset for this curtain's slice in the panorama
@@ -150,9 +150,9 @@ export const loadBackWallDecor = (scene) => {
         });
 
         const glass = new THREE.Mesh(glassGeometry, glassMaterial);
-        glass.position.set(centerX, 6, wallZ);
+        glass.position.set(centerX, 0, wallZ);
         glass.rotation.set(0, Math.PI, 0); // Rotate to face into room from back wall
-        glass.scale.set(2.5, 13.5, 2.5);
+        glass.scale.set(3, 13.5, 3);
         scene.add(glass);
 
         curtainIndex++;
