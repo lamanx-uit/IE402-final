@@ -5,10 +5,10 @@ export function createWalls(scene, textureLoader) {
   scene.add(wallGroup);
 
   const normalTexture = textureLoader.load(
-    "leather_white_4k.gltf/textures/leather_white_nor_gl_4k.jpg"
+    "public/img/69_clean fine plaster PBR texture-seamless.jpg"
   );
   const roughnessTexture = textureLoader.load(
-    "leather_white_4k.gltf/textures/leather_white_rough_4k.jpg"
+    "public/img/69_clean fine plaster PBR texture-seamless.jpg"
   );
 
   normalTexture.wrapS = normalTexture.wrapT = THREE.RepeatWrapping;
@@ -20,38 +20,38 @@ export function createWalls(scene, textureLoader) {
     roughnessMap: roughnessTexture,
     side: THREE.DoubleSide,
   });
-  // Front Wall
-  const frontWall = new THREE.Mesh( 
-    new THREE.BoxGeometry(80, 20, 0.001), 
-    wallMaterial 
+  // Front Wall (width direction)
+  const frontWall = new THREE.Mesh(
+    new THREE.BoxGeometry(50, 30, 0.001),
+    wallMaterial
   );
 
-  frontWall.position.z = -20; 
+  frontWall.position.z = -12.5;
 
-  // Left Wall
+  // Left Wall (length direction)
   const leftWall = new THREE.Mesh(
-    new THREE.BoxGeometry(80, 20, 0.001), 
+    new THREE.BoxGeometry(30, 30, 0.001),
     wallMaterial
   );
 
-  leftWall.rotation.y = Math.PI / 2; 
-  leftWall.position.x = -20; 
+  leftWall.rotation.y = Math.PI / 2;
+  leftWall.position.x = -25;
 
-  // Right Wall
-  const rightWall = new THREE.Mesh( 
-    new THREE.BoxGeometry(80, 20, 0.001), 
+  // Right Wall (length direction)
+  const rightWall = new THREE.Mesh(
+    new THREE.BoxGeometry(30, 30, 0.001),
     wallMaterial
   );
 
-  rightWall.position.x = 20;
-  rightWall.rotation.y = Math.PI / 2; 
+  rightWall.position.x = 25;
+  rightWall.rotation.y = Math.PI / 2;
 
-  // Back Wall
+  // Back Wall (width direction)
   const backWall = new THREE.Mesh(
-    new THREE.BoxGeometry(80, 20, 0.001),
-    wallMaterial 
+    new THREE.BoxGeometry(50, 30, 0.001),
+    wallMaterial
   );
-  backWall.position.z = 20;
+  backWall.position.z = 12.5;
 
   wallGroup.add(frontWall, backWall, leftWall, rightWall);
 

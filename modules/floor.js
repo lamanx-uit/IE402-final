@@ -1,24 +1,23 @@
 import * as THREE from "three";
-import floortTexture from "../public/WoodFloor040_4K-JPG/WoodFloor040_4K_Color.jpg";
 
 export const setupFloor = (scene) => {
   const textureLoader = new THREE.TextureLoader();
 
   // Load the textures
   const colorTexture = textureLoader.load(
-    "WoodFloor040_4K-JPG/WoodFloor040_4K_Color.jpg"
+    "public/img/floor.jpg"
   );
   const displacementTexture = textureLoader.load(
-    "WoodFloor040_4K-JPG/WoodFloor040_4K_Displacement.jpg"
+    "public/img/floor.jpg"
   );
   const normalTexture = textureLoader.load(
-    "WoodFloor040_4K-JPG/WoodFloor040_4K_NormalGL.jpg"
+    "public/img/floor.jpg"
   );
   const roughnessTexture = textureLoader.load(
-    "WoodFloor040_4K-JPG/WoodFloor040_4K_Roughness.jpg"
+    "public/img/floor.jpg"
   );
   const aoTexture = textureLoader.load(
-    "WoodFloor040_4K-JPG/WoodFloor040_4K_AmbientOcclusion.jpg"
+    "public/img/floor.jpg"
   );
 
   // Set texture parameters
@@ -28,7 +27,7 @@ export const setupFloor = (scene) => {
   roughnessTexture.wrapS = roughnessTexture.wrapT = THREE.RepeatWrapping;
   aoTexture.wrapS = aoTexture.wrapT = THREE.RepeatWrapping;
 
-  const planeGeometry = new THREE.PlaneGeometry(45, 45);
+  const planeGeometry = new THREE.PlaneGeometry(50, 25);
   const planeMaterial = new THREE.MeshStandardMaterial({
     map: colorTexture,
     displacementMap: displacementTexture,

@@ -5,8 +5,7 @@ export const setupLighting = (scene, paintings) => {
   // Initialize GUI
   const gui = new GUI();
 
-  // Ambient light
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
   scene.add(ambientLight);
 
   // GUI for Ambient Light
@@ -70,7 +69,7 @@ export const setupLighting = (scene, paintings) => {
     -13,
     6.7,
     0,
-    0.948,
+    0.6,
     new THREE.Vector3(-20, 0, 0)
   );
 
@@ -78,8 +77,8 @@ export const setupLighting = (scene, paintings) => {
     13,
     6.7,
     0,
-    0.948,
-    new THREE.Vector3(20, 0, 0)
+    0.6,
+    new THREE.Vector3(22, 0, 0)
   );
 
   const statueSpotlight = createSpotlight(

@@ -15,11 +15,15 @@ export const setupScene = () => {
     1000 // far clipping plane
   );
   scene.add(camera); // add the camera to the scene
-  camera.position.set(0, 2, 15); // move the camera up 3 units in the Y axis
+  camera.position.set(0, 2, 0); // position camera in center of room
 
   renderer = new THREE.WebGLRenderer({ antialias: false }); // create a WebGLRenderer and set its antialias property to true to enable antialiasing which smooths out the edges of what is rendered
   renderer.setSize(window.innerWidth, window.innerHeight); // set the size of the renderer to the inner width and height of the window (the browser window)
   renderer.setClearColor(0xffffff, 1); // set the background color of the renderer to white
+
+  // Fix color space to prevent color shifts (brown appearing red-brown)
+  renderer.outputColorSpace = THREE.SRGBColorSpace; // Use sRGB color space for accurate colors
+
   document.body.appendChild(renderer.domElement); // append the renderer to the body of the document (the <canvas> element that the renderer uses will be added to the body)
 
   renderer.shadowMap.enabled = true; // enable shadow mapping

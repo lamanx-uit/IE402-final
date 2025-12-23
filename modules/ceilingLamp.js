@@ -6,22 +6,34 @@ export const loadCeilingLampModel = (scene) => {
   const loader = new GLTFLoader();
   const gui = new GUI();
 
-  loader.load("../public/models/ceiling-lamp/scene.gltf", (gltf) => {
-    const lamp = gltf.scene;
+  loader.load("../public/models/chandelier_2.glb", (glb) => {
+    console.log("Ceiling Lamp", glb);
 
-    console.log("Ceiling Lamp", gltf);
+    // Create 3 chandeliers positioned along the room
+    const positions = [
+      { x: -15, z: 0, name: "Left" },
+      { x: 0, z: 0, name: "Center" },
+      { x: 15, z: 0, name: "Right" }
+    ];
 
-    // Position the lamp
-    lamp.position.set(0, 5.5, 0);
-    lamp.scale.set(0.1, 0.1, 0.1);
+    positions.forEach((pos) => {
+      const lamp = glb.scene.clone(); // Clone the model for each chandelier
 
-    // Add the lamp to the scene
-    scene.add(lamp);
+      // Position and scale the lamp
+      lamp.position.set(pos.x, 13, pos.z);
+      lamp.scale.set(7, 7, 7); 
+      
+      // Add the lamp to the scene
+      scene.add(lamp);
 
-    // Add GUI controls for the lamp
-    const lampFolder = gui.addFolder("Ceiling Lamp");
-    lampFolder.add(lamp.position, "x", -50, 50).name("X Position");
-    lampFolder.add(lamp.position, "y", -50, 50).name("Y Position");
-    lampFolder.add(lamp.position, "z", -50, 50).name("Z Position");
+      // Add GUI controls for each lamp
+      const lampFolder = gui.addFolder(`Chandelier ${pos.name}`);
+      lampFolder.add(lamp.position, "x", -50, 50).name("X Position");
+      lampFolder.add(lamp.position, "y", -50, 50).name("Y Position");
+      lampFolder.add(lamp.position, "z", -50, 50).name("Z Position");
+      lampFolder.add(lamp.scale, "x", 0, 10).name("Scale").onChange((value) => {
+        lamp.scale.set(value, value, value);
+      });
+    });
   });
 };
